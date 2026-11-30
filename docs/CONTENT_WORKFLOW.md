@@ -27,6 +27,26 @@ Before pitching a carousel, episode, Micro Learning or Signal Cut, follow the ei
 9. **Measure & iterate**: check outcomes at approximately 24 hours, 48 hours and 7 days when data is available. Compare to comparable past posts and adjust ONE or TWO variables at a time. See MEASUREMENT.md.
 10. **Archive**: keep organized finished, approved assets and release metadata in their designated repository locations; avoid uploading unfinished project footage, private account details, secrets or unlicensed source clips.
 
+## Owned-brand promotions (commercial execution, 2026-11-30)
+
+Kairo Knox, Prairie Relay Technologies and Axiovela remain independent brands and systems. Cross-promotion is a marketing relationship only: no shared account, database, deployment, tracking identifier or infrastructure is required.
+
+For each existing episode, record a promotional fit decision (Prairie Relay / Axiovela / none) at packaging. Finish the editorial payoff before a separate clearly identified house promotion. Default to one relevant offer and one CTA; use a 5–15 second end card or a separate caption disclosure if it fits. Do not interrupt fictional or sensitive human stories with a forced advertisement. No promotion is preferable to an irrelevant one.
+
+- Prairie Relay: promote only verified available website or automation services; link to a verified public business page. Clearly label demonstrations as fictional or illustrative; do not claim client results or guaranteed ROI.
+- Axiovela: describe educational tools and decision-support capabilities accurately; keep unreleased features off the available-offer list. Do not promise returns, imply personalized financial advice, solicit investment transactions or advertise access that is not enabled.
+- Disclose ownership/affiliation in the promotion and caption. Verify offer, link, public availability and evidence at packaging and again before publication. If any check fails, omit the CTA or hold the promotion; do not substitute an unverified claim.
+- Preserve original editorial masters; keep promotional variants separate and require final per-platform review and explicit publication approval. No automated publishing, purchased ads, account changes or ad spend.
+- Measure platform-reported clicks and confirmed inquiries when available, with aggregate/manual reporting by brand. Do not collect unnecessary personal data or claim attribution without evidence.
+
+### House-promotion packaging record
+
+Episode ID | brand or none | relevance rationale | exact offer and availability evidence/date | verified destination | disclosure text | CTA | asset/version | caption and crop review | final approval | confirmed publication URL | aggregate outcomes or N/A.
+
+Example review-only Prairie Relay copy (use only after offer and destination verification): “House promotion — from our own business, Prairie Relay Technologies. Explore website modernization and practical business automation. Engineered for better business.”
+
+Example review-only Axiovela copy (only if the referenced educational experience is publicly accessible): “House promotion — from our own project, Axiovela. Explore financial education and hypothetical decision-support tools. No promises of investment results.”
+
 ## Scheduling guardrails: experimental, not algorithm claims
 - Video-platform starting cadence: **3–4 primary video releases per platform per week**, not 3–4 across all platforms combined.
 - Core rotation remains **two episodes : one Micro Learning**. Insert **at most one Signal Cut weekly** until its pilot performance is reviewed; adjust the overall release count rather than piling onto the usual cadence.
@@ -52,6 +72,7 @@ Before pitching a carousel, episode, Micro Learning or Signal Cut, follow the ei
 - [ ] Narration is actually present where required; original speech, caption sync, and final audio have been reviewed
 - [ ] Rendered MP4/ZIP verified and ready to inspect
 - [ ] Each platform caption is distinct and readable
+- [ ] Owned-brand promotional fit recorded; if included, availability, disclosure, CTA, destination and separate variant reviewed
 - [ ] Final user review and publishing approval obtained
 - [ ] Release does not crowd another primary post
 - [ ] Publish result and measurement checkpoints logged
