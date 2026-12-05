@@ -40,8 +40,8 @@ Think about how long hospitals retain records, how long industrial equipment sta
 Visual: archive, firmware, device lifetime timeline; S2.
 
 **02:35–03:01 — The replacement.**
-In 2024, NIST finalized three post-quantum standards. ML-KEM is designed for establishing shared secrets. ML-DSA and SLH-DSA provide digital signature schemes. They are designed to resist known classical and quantum attacks, not guaranteed invulnerable forever. These standards can run on conventional computers. The transition is about better mathematics and engineering, not buying a quantum computer for every server.
-Visual: three labeled standards connected to key establishment and signature jobs; S3/S4.
+In 2024, NIST finalized three post-quantum standards. ML-KEM is designed for establishing shared secrets. ML-DSA and SLH-DSA provide digital signature schemes. On December third, NIST reaffirmed confidence in these standards after reviewing the recent research. They are designed to resist known classical and quantum attacks, not guaranteed invulnerable forever. These standards can run on conventional computers. The transition is about better mathematics and engineering, not buying a quantum computer for every server.
+Visual: three labeled standards connected to key establishment and signature jobs; S3/S4/S5.
 
 **03:01–03:28 — The real infrastructure problem.**
 An organization must find where cryptography is used, understand the sensitivity and lifetime of the data, check vendor support, and test replacements for compatibility. It also needs systems that can change algorithms without rebuilding everything. Banks, cloud providers, hospitals and government systems have different constraints. That is why migrating digital trust is an infrastructure project, not a single algorithm swap.
@@ -56,6 +56,7 @@ S1 https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/A
 S2 https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
 S3 https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/
 S4 https://csrc.nist.gov/Projects/Post-Quantum-Cryptography
+S5 https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security — December 3, 2026: confidence in NIST PQC standards remains; reassess longevity of quantum-vulnerable encryption.
 Review quantum-search explanation against a suitable primary technical reference before record; no claim of a demonstrated practical break.
 
 ## B. Long-form completion queue
