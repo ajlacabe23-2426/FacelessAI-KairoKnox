@@ -10,7 +10,7 @@ const chapters=[
   {start:75,end:103,title:'THE QUANTUM\nRISK',tag:'04 / RSA + ELLIPTIC CURVES',note:'A sufficiently capable quantum computer could threaten widely used public-key systems.',kind:'quantum'},
   {start:103,end:129,title:'A HASH IS\nNOT A LOCK',tag:'05 / SHA-256',note:'Hashing is not public-key encryption; its quantum risk differs.',kind:'hash'},
   {start:129,end:155,title:'WHY MOVE\nBEFORE THE BREAK?',tag:'06 / DATA LIFETIME',note:'Sensitive data and deployed systems may outlive their current protection.',kind:'lifetime'},
-  {start:155,end:181,title:'THE NEW\nFOUNDATIONS',tag:'07 / NIST STANDARDS',note:'ML-KEM establishes shared secrets. ML-DSA and SLH-DSA provide signatures.',kind:'standards'},
+  {start:155,end:181,title:'THE NEW\nFOUNDATIONS',tag:'07 / NIST STANDARDS',note:'ML-KEM: shared secrets. ML-DSA and SLH-DSA: signatures. NIST reaffirmed confidence on December 3.',kind:'standards'},
   {start:181,end:208,title:'REBUILD\nTHE SYSTEM',tag:'08 / MIGRATION',note:'Inventory, assess, test, and update dependencies.',kind:'migration'},
   {start:208,end:222,title:'TRUST IS\nMAINTAINED.',tag:'09 / DIGITAL INFRASTRUCTURE',note:'Security must adapt when its assumptions change.',kind:'end'}
 ] as const;
