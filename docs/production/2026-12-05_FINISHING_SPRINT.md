@@ -1,6 +1,6 @@
 # December 5 finishing sprint — private production review gate
 
-Existing backlog only; friendship episode remains closed. No publication, paid generation, or private audio committed. This document is a production handoff, not a completed render. Preserve original assets, compositions, and the approved November 18 voice locally. Do not substitute placeholder narration.
+Existing backlog only. Creator confirmed on December 5 that Program Your First AI Agent and How to Buy a Car are finished and already posted; friendship episode also remains closed. Publication URLs and dates have not been independently verified. Do not regenerate, re-edit, or repost these three episodes. No publication, paid generation, or private audio committed. This document is a production handoff, not a completed render. Preserve original assets, compositions, and the approved November 18 voice locally. Do not substitute placeholder narration.
 
 ## Evidence and reconciliation
 - Main: video-engine/src/episodes/episodePlans.ts and docs/production/2026-11-24_FLUID_EPISODES.md.
@@ -60,9 +60,9 @@ Review quantum-search explanation against a suitable primary technical reference
 
 ## B. Long-form completion queue
 Target 2:45–4:00 only where the explanation earns the time. No duplicate remake. Use recovered original cuts and perform localized revisions.
-- Program Your First AI Agent: extend the existing read-only mock ticket example into one coherent demonstration, from request through typed lookup, authorization and expected tests. Show real local mock execution, clearly label it; no secrets or live service calls. Close with why an agent is more than a chatbot. Record after the demonstration is timed.
+- **CLOSED — Program Your First AI Agent:** creator-confirmed complete and posted; retain historical artifacts only.
 - Prompt AI Like an Engineer: use the same synthetic incident log for two prompts. Show the actual outputs, mark which factual claims can be traced to log lines, validate the output shape, and compare using the same rubric. No fabricated performance. End on specification versus persuasion.
-- How to Buy a Car: keep existing scene plan and car motion; add one illustrative itemized purchase-price example and a transparent 48/72-month comparison at identical principal and APR. Distinguish monthly payment from overall cost. Verify calculations and consumer guidance before recording.
+- **CLOSED — How to Buy a Car:** creator-confirmed complete and posted; retain historical artifacts only.
 - AI and College Degrees: contrast tasks, credentials, apprenticeship and assessment rather than predicting all degrees disappear. Require original job/task example and dated evidence.
 - AI and Tutoring: contrast adaptive practice with teacher-led diagnosis and human support; no unsupported learning-gain claims. Show one worked feedback loop with synthetic example.
 - Remote Jobs: distinguish remote work, automatable tasks and labor demand; show a realistic work process rather than guaranteeing job losses.
