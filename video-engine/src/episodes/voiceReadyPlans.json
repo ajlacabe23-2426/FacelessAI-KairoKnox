@@ -1,7 +1,7 @@
 {
   "fps": 60,
   "planningWpm": 145,
-  "notice": "Estimated voice timing; not phoneme-aligned. Each beat will be conformed to actual approved audio. Original drafts retained. No narration synthesized.",
+  "notice": "Narration candidates with estimated 145 WPM planning intervals. No phoneme alignment or voice synthesis. Final timings conform to approved recorded voice. All demonstrations synthetic.",
   "episodes": [
     {
       "id": "DigitalTrust",
@@ -96,10 +96,10 @@
         },
         {
           "label": "The demonstration",
-          "text": "Here is a fictional incident log. At 09:00 a login failed. At 09:02 another login failed. At 09:04 a login succeeded. We do not know if the three events share a source, or whether the account owner initiated them. A response that calls this a confirmed intrusion has exceeded the evidence.",
+          "text": "Here is a fictional incident log. At 09:00 a login failed. At 09:02 another login failed. At 09:04 a login succeeded. We do not know if the three events share a source, or whether the account owner initiated them. A response that calls this a confirmed intrusion has exceeded the evidence. Compare that evidence with a hypothetical answer: the attacker successfully logged in at nine oh four. The time and outcome are present in the source. The word attacker is not. A well-written sentence can contain both a supported observation and an unsupported interpretation.",
           "visual": "log",
-          "words": 51,
-          "frames": 1303,
+          "words": 94,
+          "frames": 2370,
           "start": 1278
         },
         {
@@ -108,23 +108,23 @@
           "visual": "contract",
           "words": 44,
           "frames": 1129,
-          "start": 2581
+          "start": 3648
         },
         {
           "label": "An output you can test",
-          "text": "A factual response should point back to one of those three events. It should not claim an identity, location or motive that the log does not establish. Ask for a structured response with observations, uncertainties and next checks. Structure helps software inspect an answer; it does not itself make the answer true.",
+          "text": "A factual response should point back to one of those three events. It should not claim an identity, location or motive that the log does not establish. Ask for a structured response with observations, uncertainties and next checks. Structure helps software inspect an answer; it does not itself make the answer true. In a simple local check, the claim of a successful login at nine oh three fails because no matching event exists. A claim about nine oh four succeeds only when its time and outcome agree with the log. Even then, attribution remains unknown.",
           "visual": "trace",
-          "words": 52,
-          "frames": 1328,
-          "start": 3710
+          "words": 95,
+          "frames": 2395,
+          "start": 4777
         },
         {
           "label": "Test it rather than believe it",
-          "text": "Build an independent checklist: does every factual claim match a log entry? Are unsupported statements removed? Are missing fields identified? Keep the same log and compare both prompt versions using the same tests.",
+          "text": "Build an independent checklist: does every factual claim match a log entry? Are unsupported statements removed? Are missing fields identified? Keep the same log and compare both prompt versions using the same tests. Use the same synthetic evidence and criteria for both authored examples. If an actual model is tested later, retain its exact outputs and note the conditions; do not mistake this teaching demonstration for a benchmark.",
           "visual": "validator",
-          "words": 33,
-          "frames": 856,
-          "start": 5038
+          "words": 68,
+          "frames": 1725,
+          "start": 7172
         },
         {
           "label": "The limit",
@@ -132,10 +132,10 @@
           "visual": "feedback",
           "words": 64,
           "frames": 1625,
-          "start": 5894
+          "start": 8897
         }
       ],
-      "totalFrames": 7519
+      "totalFrames": 10522
     },
     {
       "id": "CollegeDegrees",
@@ -156,35 +156,35 @@
           "start": 1054
         },
         {
-          "text": "Consider a programming assignment. Generating a function is only one part of the job. Someone must interpret requirements, select sensible tests, reason about edge cases, review dependencies and maintain the code. If the first part gets faster, the bottleneck can move to judgment and verification.",
+          "text": "Consider a programming assignment. Generating a function is only one part of the job. Someone must interpret requirements, select sensible tests, reason about edge cases, review dependencies and maintain the code. If the first part gets faster, the bottleneck can move to judgment and verification. Imagine a function intended to return the average of a list. It gives two for the values one and three, and six for four and eight. But an empty list causes division by zero. A correct implementation needs an explicit empty-input policy. The tests expose the difference between an attractive submission and a reliable result.",
           "visual": "test",
-          "words": 45,
-          "frames": 1154,
+          "words": 100,
+          "frames": 2519,
           "start": 2233
         },
         {
-          "text": "Colleges can respond by changing how competence is demonstrated: explanation, oral defense, supervised practice, projects with revision history and collaboration. These are possibilities, not evidence that every institution has adopted them. A student who uses assistance while understanding the result is in a different position from someone who copies an answer they cannot evaluate.",
+          "text": "Colleges can respond by changing how competence is demonstrated: explanation, oral defense, supervised practice, projects with revision history and collaboration. These are possibilities, not evidence that every institution has adopted them. A student who uses assistance while understanding the result is in a different position from someone who copies an answer they cannot evaluate. A stronger assessment could ask the student to explain that policy, fix the failure and demonstrate a new test. The key is not forbidding every tool. It is finding evidence that the student understands what the tool produced.",
           "visual": "portfolio",
-          "words": 54,
-          "frames": 1377,
-          "start": 3387
+          "words": 92,
+          "frames": 2321,
+          "start": 4752
         },
         {
           "text": "Employers also have choices. A credential is one signal; a relevant portfolio, work sample or demonstrated knowledge is another. Some professions have formal educational and licensing requirements. A change in software capability does not repeal those requirements. The importance of each signal varies by field and employer.",
           "visual": "signals",
           "words": 47,
           "frames": 1203,
-          "start": 4764
+          "start": 7073
         },
         {
           "text": "The question is not whether college becomes universally worthless. It is which learning experiences build competence that survives changes in the tools. When you choose a program, look at its curriculum, practical opportunities, cost, and how you will demonstrate what you learned. AI changes the relationship between completing an assignment and mastering a skill. Do not confuse the two.",
           "visual": "balance",
           "words": 59,
           "frames": 1501,
-          "start": 5967
+          "start": 8276
         }
       ],
-      "totalFrames": 7468
+      "totalFrames": 9777
     },
     {
       "id": "Tutoring",
@@ -205,35 +205,35 @@
           "start": 831
         },
         {
-          "text": "That is a useful clue. Instead of giving the final answer immediately, the system draws two bars divided into sixths. One-half covers three sixths. One-third covers two sixths. The learner can now count five sixths and explain why adding denominators was wrong.",
+          "text": "The fictional learner writes one-half plus one-third equals two-fifths. Instead of giving the final answer immediately, the system draws two bars divided into sixths. One-half covers three sixths. One-third covers two sixths. The learner can now count five sixths and explain why adding denominators was wrong. The learner must compare pieces of equal-size wholes.",
           "visual": "fractions",
-          "words": 42,
-          "frames": 1079,
+          "words": 54,
+          "frames": 1377,
           "start": 1836
         },
         {
-          "text": "A follow-up problem asks for one-quarter plus one-half. The learner explains the common denominator without a hint. That is more informative than just repeating the original answer. The visual feedback loop is diagnose, explain, practice, and reassess.",
+          "text": "A follow-up problem asks for one-quarter plus one-half. The learner explains the common denominator without a hint. That is more informative than just repeating the original answer. The visual feedback loop is diagnose, explain, practice, and reassess. Divide the next two equal-size bars into fourths. One-quarter is one piece; one-half is two pieces. Together they make three-fourths. The important part of the new example is explaining why the pieces must be the same size.",
           "visual": "transfer",
-          "words": 37,
-          "frames": 955,
-          "start": 2915
+          "words": 74,
+          "frames": 1874,
+          "start": 3213
         },
         {
-          "text": "But a tool may misread work or generate an incorrect explanation. It cannot automatically know a student's circumstances, and there are questions of accessibility, privacy, and supervision. A human teacher can notice when a learner is confused, overwhelmed or needs a different kind of support.",
+          "text": "But a tool may misread work or generate an incorrect explanation. It cannot automatically know a student's circumstances, and there are questions of accessibility, privacy, and supervision. A human teacher can notice when a learner is confused, overwhelmed or needs a different kind of support. If the student gives the correct answer but cannot explain it, the next step is to ask for a drawing or another example. This is a check of understanding, not proof that one particular tutoring product improves learning.",
           "visual": "limits",
-          "words": 45,
-          "frames": 1154,
-          "start": 3870
+          "words": 83,
+          "frames": 2097,
+          "start": 5087
         },
         {
           "text": "The meaningful comparison is not AI versus teachers in the abstract. It is which parts of the learning process a tool can improve, under what conditions, and whether the student can demonstrate understanding afterward.",
           "visual": "feedback",
           "words": 34,
           "frames": 881,
-          "start": 5024
+          "start": 7184
         }
       ],
-      "totalFrames": 5905
+      "totalFrames": 8065
     },
     {
       "id": "RemoteJobs",
@@ -254,35 +254,35 @@
           "start": 905
         },
         {
-          "text": "Follow an illustrative request through a workflow. Software retrieves a return policy and proposes a reply. If the request falls outside that policy, it is sent to an authorized person. A faster drafting step does not necessarily eliminate the review or the responsibility for the outcome.",
+          "text": "Follow an illustrative request through a workflow. Software retrieves a return policy and proposes a reply. If the request falls outside that policy, it is sent to an authorized person. A faster drafting step does not necessarily eliminate the review or the responsibility for the outcome. Suppose a fictional customer asks to return an item after the ordinary deadline. The draft can reference the policy, but the exception goes to a human reviewer. The system records the decision instead of quietly pretending that it has authority.",
           "visual": "exception",
-          "words": 46,
-          "frames": 1179,
+          "words": 86,
+          "frames": 2172,
           "start": 1959
         },
         {
-          "text": "Organizations decide whether to use the time saved to reduce staffing, handle more requests, improve service, or redesign responsibilities. Those are business choices constrained by demand, quality, cost and risk. A technical demonstration does not establish what an employer will choose.",
+          "text": "Organizations decide whether to use the time saved to reduce staffing, handle more requests, improve service, or redesign responsibilities. Those are business choices constrained by demand, quality, cost and risk. A technical demonstration does not establish what an employer will choose. One organization might expand its service hours; another might handle the same volume with fewer repetitive steps. Neither outcome follows inevitably from a demonstration. To assess a real labor-market claim, look for employment and hiring data, not a single automated workflow.",
           "visual": "outcomes",
-          "words": 41,
-          "frames": 1054,
-          "start": 3138
+          "words": 82,
+          "frames": 2072,
+          "start": 4131
         },
         {
           "text": "There is a second distinction: remote work is a workplace arrangement. Hiring geography, collaboration, security requirements and management policies can affect it even when the underlying job is unchanged. An automation forecast and a remote-work policy are different claims.",
           "visual": "location",
           "words": 39,
           "frames": 1005,
-          "start": 4192
+          "start": 6203
         },
         {
           "text": "To understand a career, analyze its actual tasks, the inputs they require, where errors matter, and who owns the result. Learn to use tools while also developing the domain judgment needed to evaluate them. Do not assume a remote job is safe or doomed merely because it uses a computer.",
           "visual": "accountability",
           "words": 50,
           "frames": 1278,
-          "start": 5197
+          "start": 7208
         }
       ],
-      "totalFrames": 6475
+      "totalFrames": 8486
     },
     {
       "id": "Qualifications",
@@ -303,35 +303,35 @@
           "start": 1005
         },
         {
-          "text": "In a fictional accounting workflow, software classifies entries and summarizes a ledger. A reviewer reconciles the balances with independent records, evaluates exceptions and checks applicable requirements. The demonstration is educational, not a recommendation to certify a real financial statement.",
+          "text": "In a fictional accounting workflow, software classifies entries and summarizes a ledger. A reviewer reconciles the balances with independent records, evaluates exceptions and checks applicable requirements. The demonstration is educational, not a recommendation to certify a real financial statement. Imagine a toy ledger showing three hundred in receipts, two hundred in independently confirmed deposits and one hundred marked as unreconciled. A polished report cannot decide that the missing hundred is a legitimate difference. The reviewer needs further evidence.",
           "visual": "reconcile",
-          "words": 39,
-          "frames": 1005,
+          "words": 78,
+          "frames": 1973,
           "start": 2109
         },
         {
-          "text": "The more repetitive work can be assisted, but professional judgment still includes recognizing missing evidence, conflicts of interest, unusual circumstances and limits of one's competence. Faster production may create more review work if output volume rises faster than verification capacity.",
+          "text": "The more repetitive work can be assisted, but professional judgment still includes recognizing missing evidence, conflicts of interest, unusual circumstances and limits of one's competence. Faster production may create more review work if output volume rises faster than verification capacity. The review should distinguish a confirmed entry from an unresolved one. In a real regulated setting, the permitted role and signoff requirements must come from the relevant professional authority.",
           "visual": "exceptions",
-          "words": 40,
-          "frames": 1030,
-          "start": 3114
+          "words": 69,
+          "frames": 1750,
+          "start": 4082
         },
         {
           "text": "Continuing education can help professionals learn when a tool is appropriate and when human review is necessary. Credentials are not interchangeable; a certification, academic degree and government license may establish different things. Verify each claim with the relevant authority before relying on it.",
           "visual": "review",
           "words": 43,
           "frames": 1104,
-          "start": 4144
+          "start": 5832
         },
         {
           "text": "Instead of asking whether a qualification becomes useless, ask what it proves, what legal authority it conveys, and what competence you must still demonstrate. AI can assist a professional workflow. It does not automatically transfer accountability to the machine.",
           "visual": "accountability",
           "words": 39,
           "frames": 1005,
-          "start": 5248
+          "start": 6936
         }
       ],
-      "totalFrames": 6253
+      "totalFrames": 7941
     },
     {
       "id": "TrumpAccounts",
