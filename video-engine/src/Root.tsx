@@ -1,4 +1,5 @@
 import React from 'react';
+import {DigitalTrust60, trustDuration} from './episodes/DigitalTrust60';
 import {Composition} from 'remotion';
 import {MicroLearningPilot} from './MicroLearningPilot';
 import {SignalCutPilot} from './SignalCutPilot';
@@ -45,6 +46,7 @@ export const RemotionRoot: React.FC = () => (
       return {durationInFrames: durationOf(plan)};
     }}
   />
+  <Composition id="DigitalTrust60" component={DigitalTrust60} width={1080} height={1920} fps={60} durationInFrames={trustDuration} defaultProps={{narrationFile: ''}}/>
   {fluidEpisodes.map((episode) => (
     <Composition
       key={episode.id}
