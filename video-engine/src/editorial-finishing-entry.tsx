@@ -82,7 +82,23 @@ const MatrixBits:React.FC<{x:number;y:number;accent:string;seed:number;t:number}
 const Diagram:React.FC<{shot:Shot;accent:string;t:number;phase:number}>=({shot,accent,t,phase})=>{
  const a=shot.labels, m=shot.mode, active=phase%Math.max(a.length,1), warm='#F4BB86';
  if(m==='archive'||m==='rack')return <g><Racks accent={accent} t={t} wide/><IconDoc x={110+ease(t/5)*620} y={110} accent={accent} mark={phase>0}/><Text x={420} y={660} fill={accent}>{a[active]}</Text></g>;
- if(m==='chip'||m==='power'||m==='substation')return <g>
+ if(m==='power'||m==='substation')return <g>
+  <path d="M35 570 L420 680 L805 570 L420 460Z" fill="#192E36" stroke="#436071" strokeWidth="2"/>
+  {m==='power'?<g>
+   {[110,280].map((x,i)=><g key={x} transform={'translate('+x+' 180)'}><path d="M-58 310 L0 0 L58 310 M-43 230 H43 M-28 150 H28 M-64 80 H64 M-52 105 H52 M-43 230 L28 150 M43 230 L-28 150 M-28 150 L0 0 M28 150 L0 0" fill="none" stroke="#76929F" strokeWidth="5"/><circle cx="-64" cy="80" r="7" fill={accent}/><circle cx="64" cy="80" r="7" fill={accent}/></g>)}
+   <path d="M46 260 Q130 300 216 260 Q335 300 420 340" fill="none" stroke="#66858E" strokeWidth="3"/>
+   <path d="M174 260 Q260 300 344 260 Q420 280 500 350" fill="none" stroke={accent} strokeWidth="4" strokeDasharray="13 16" strokeDashoffset={-t*45}/>
+   <g transform="translate(530 310)"><path d="M0 55 L105 0 L240 55 L135 112Z" fill="#395C69" stroke={accent}/><path d="M0 55 V200 L135 260 V112Z" fill="#15313F" stroke="#54717E"/><path d="M135 112 L240 55 V202 L135 260Z" fill="#0B1E2A" stroke="#54717E"/>{[0,1,2,3].map(i=><rect key={i} x={15+i*28} y={104+i*12} width="16" height="74" rx="2" fill="#06141E" stroke="#67818D"/>)}</g>
+   <Text x={190} y={615} size={26} fill={accent}>GRID</Text><Text x={650} y={615} size={26}>DATA CENTER</Text>
+   <Text x={420} y={710} size={24} fill={accent}>CAPACITY AND CONNECTION</Text>
+  </g>:<g>
+   <g transform="translate(105 265)"><path d="M0 40 L105 0 L240 40 L135 85Z" fill="#4B6976" stroke={accent}/><path d="M0 40 V220 L135 268 V85Z" fill="#203C49" stroke="#5D7985"/><path d="M135 85 L240 40 V220 L135 268Z" fill="#102733" stroke="#5D7985"/>{[0,1,2,3,4,5].map(i=><path key={i} d={'M'+(12+i*19)+' '+(72+i*7)+' v140'} stroke="#83A0AA" strokeWidth="6"/>)}{[45,125,205].map(x=><g key={x}><path d={'M'+x+' 0 V-95'} stroke="#7F99A6" strokeWidth="8"/>{[0,1,2,3].map(i=><ellipse key={i} cx={x} cy={-20-i*17} rx="18" ry="6" fill="#37545D" stroke={accent}/>)}</g>)}</g>
+   <g transform="translate(460 230)">{[0,1,2].map(i=><g key={i} transform={'translate('+(i*100)+' '+(i*32)+')'}><rect width="85" height="245" rx="5" fill="#183847" stroke="#77949F"/><rect x="13" y="20" width="59" height="100" fill="#0C1D28"/><circle cx="43" cy="155" r="9" fill={i===active?accent:'#65818A'}/><path d="M15 200 H70" stroke="#65818A" strokeWidth="5"/></g>)}</g>
+   <path d="M225 165 H420 L540 250" fill="none" stroke={accent} strokeWidth="4" strokeDasharray="14 17" strokeDashoffset={-t*50}/>
+   <Text x={235} y={605} size={24}>TRANSFORMER</Text><Text x={615} y={605} size={24}>SWITCHGEAR</Text><Text x={420} y={706} size={24} fill={accent}>ILLUSTRATIVE INFRASTRUCTURE</Text>
+  </g>}
+ </g>;
+ if(m==='chip')return <g>
   <g transform="translate(420 280)"><path d="M-260 -80 L0 -220 L260 -80 L0 60Z" fill="#183C4A" stroke={accent} strokeWidth="3"/><path d="M-260 -80 V65 L0 218 V60Z" fill="#0B2634" stroke="#487180"/><path d="M0 60 L260 -80 V65 L0 218Z" fill="#132D3E" stroke="#487180"/>{[-2,-1,0,1,2].map(i=><g key={i}><path d={'M'+(i*50-85)+' '+(-126+i*26)+' l175 -93'} stroke="#6793A2" strokeWidth="4" opacity=".6"/><path d={'M'+(i*50-100)+' '+(130+i*29)+' l0 -105'} stroke={accent} strokeWidth="4" opacity={.35+.55*Math.sin(t+i)**2}/></g>)}<path d="M-80 -78 L0 -121 L80 -78 L0 -35Z" fill={accent} opacity=".9"/><path d="M-80 -78 V-40 L0 4 V-35Z" fill="#2D6771"/><path d="M0 -35 L80 -78 V-40 L0 4Z" fill="#2A4653"/></g>
   {a.map((l,i)=><g key={i}><Flow x1={420} y1={530} x2={140+i*(560/Math.max(1,a.length-1))} y2={600} accent={accent} t={t} delay={i*.23}/><Text x={140+i*(560/Math.max(1,a.length-1))} y={640} size={22} fill={i===active?accent:'#BDC9D5'}>{l}</Text></g>)}</g>;
  if(m==='fractions'||m==='transfer'||m==='wrong'){
@@ -103,8 +119,15 @@ const Diagram:React.FC<{shot:Shot;accent:string;t:number;phase:number}>=({shot,a
  }
  if(m==='lifetime')return <g>{a.map((l,i)=><g key={i}><Text x={80} y={145+i*152} anchor="start" size={24}>{l}</Text><rect x="80" y={168+i*152} width="680" height="28" rx="14" fill="#223D4B"/><rect x="80" y={168+i*152} width={(640-i*105)*ease(t*.5-i*.16)} height="28" rx="14" fill={accent}/></g>)}<path d="M80 622 H760" stroke="#63828F" strokeWidth="2"/><Text x={80} y={660} anchor="start" size={20}>TODAY</Text><Text x={760} y={660} anchor="end" size={20}>FUTURE</Text></g>;
  if(m==='stat')return <g><Text x={420} y={300} size={188} fill={accent}>17%</Text><Text x={420} y={390} size={31}>OBSERVED GROWTH IN 2025</Text><path d="M170 470 H670" stroke={accent} strokeWidth="3"/><Text x={420} y={535} size={23} fill="#B6C8D4">GLOBAL DATA CENTER ELECTRICITY DEMAND</Text><Text x={420} y={600} size={23} fill="#B6C8D4">IEA / KEY QUESTIONS ON ENERGY AND AI</Text></g>;
- if(m==='compare'||m==='balance'||m==='location'){
-  return <g>{a.slice(0,2).map((l,i)=><g key={i} transform={'translate('+(i*390+48)+' 120)'}><rect width="354" height="420" rx="18" fill={i===active?'#173846':'#101E2A'} stroke={i===active?accent:'#496376'} strokeWidth="2"/><IconDoc x={177} y={178} accent={i===active?accent:'#78939E'} mark={i===active}/><Text x={177} y={350} size={Math.min(30,320/(l.length*.55))}>{l}</Text></g>)}<path d="M420 85 V560" stroke="#637D8B" strokeDasharray="6 8"/><Text x={420} y={645} size={25} fill={accent}>{m==='location'?'DISTINCT DIMENSIONS':'COMPARE THE EVIDENCE'}</Text></g>;
+ if(m==='location')return <g>
+  <path d="M60 575 H780" stroke="#637B8A" strokeWidth="2"/>
+  <g transform="translate(70 190)"><path d="M0 150 L160 5 L320 150" fill="#142D3B" stroke={accent} strokeWidth="4"/><path d="M30 130 V350 H290 V130" fill="#1B3341" stroke="#66808D" strokeWidth="3"/><rect x="65" y="185" width="85" height="90" fill="#315B6A"/><rect x="190" y="235" width="55" height="115" fill="#102330"/><rect x="60" y="310" width="115" height="9" fill="#7E9BA8"/><rect x="83" y="259" width="70" height="46" rx="4" fill="#06141D" stroke={accent}/></g>
+  <g transform="translate(470 75)"><path d="M0 60 L170 0 L300 60 V465 H0Z" fill="#17313E" stroke="#6D8591" strokeWidth="3"/>{Array.from({length:6},(_,j)=><g key={j}>{[0,1,2].map(i=><rect key={i} x={30+i*85} y={96+j*55} width="52" height="34" fill={(i+j)%3===0?accent:'#274B5B'} opacity={(i+j)%3===0?.42:1}/>)}</g>)}</g>
+  <Flow x1={238} y1={565} x2={615} y2={565} accent={accent} t={t}/>
+  <Text x={230} y={630} size={28} fill={active===0?accent:'#E5EEF6'}>{a[0]}</Text><Text x={620} y={630} size={28} fill={active===1?accent:'#E5EEF6'}>{a[1]}</Text>
+ </g>;
+ if(m==='compare'||m==='balance'){
+  return <g>{a.slice(0,2).map((l,i)=><g key={i} transform={'translate('+(i*390+48)+' 120)'}><rect width="354" height="420" rx="18" fill={i===active?'#173846':'#101E2A'} stroke={i===active?accent:'#496376'} strokeWidth="2"/><IconDoc x={177} y={178} accent={i===active?accent:'#78939E'} mark={i===active}/><Text x={177} y={350} size={Math.min(30,320/(l.length*.55))}>{l}</Text></g>)}<path d="M420 85 V560" stroke="#637D8B" strokeDasharray="6 8"/><Text x={420} y={645} size={25} fill={accent}>{'COMPARE THE EVIDENCE'}</Text></g>;
  }
  if(m==='functions'||m==='trident'||m==='fork'||m==='contract'||m==='exception'){
    return <g><IconDoc x={420} y={140} accent={accent}/>{a.map((l,i)=>{const x=145+i*275;return <g key={i}><Flow x1={420} y1={265} x2={x} y2={385} accent={accent} t={t} delay={i*.2}/><Panel x={x-117} y={385} w={234} h={120} accent={accent} label={l} active={i===active}/>{m==='functions'&&<Text x={x} y={554} size={22} fill="#C0D0DB">{['Confidentiality','Authenticity','Fingerprint'][i]}</Text>}{m==='trident'&&<Text x={x} y={554} size={21} fill="#C0D0DB">{['Key establishment','Signature','Signature'][i]}</Text>}</g>})}{m==='exception'&&<Text x={420} y={638} size={23} fill={warm}>ESCALATE IF AUTHORITY IS MISSING</Text>}</g>;
@@ -117,19 +140,24 @@ const Documentary:React.FC<{episode:Episode;narrationFile?:string}>=({episode,na
  const b=episode.beats[i],shot=map[episode.id][i], local=(f-b.start)/FPS, dur=b.frames/FPS;
  const phase=Math.min(2,Math.floor(local/Math.max(1,dur/3)));
  const p=ease(local/.42), q=ease((dur-local)/.32);
- const move=12*Math.sin(t*.45), shift=10*Math.cos(t*.31);
+ const move=20*Math.sin(t*.45), shift=16*Math.cos(t*.31);
+ const worlds:Record<string,[string,string,string]>={DigitalTrust:['#204C57','#071C2A','#041017'],PromptEngineering:['#263B54','#151E37','#070D19'],CollegeDegrees:['#594536','#231F24','#100E16'],Tutoring:['#274F3C','#112C28','#071911'],RemoteJobs:['#373F62','#1B223B','#0A101E'],Qualifications:['#543C33','#262329','#120F14'],TrumpAccounts:['#315947','#142D24','#081A16'],MegawattBottleneck:['#55432B','#252A32','#0C1119']};
+ const world=worlds[episode.id]??worlds.DigitalTrust;
+ const progress=clamp(local/dur);
+ const focal=ease(Math.min(1,local/5));
+ const zoom=1.02+.13*focal+.025*Math.sin(local*.31);
  const titleSize=Math.max(56,Math.min(91,shot.title.length>34?70:86));
  return <AbsoluteFill style={{background:'#040B12',fontFamily:fonts,color:'#F1F6FA',overflow:'hidden'}}>
- <AbsoluteFill style={{background:'radial-gradient(ellipse at '+(48+10*Math.sin(t*.12))+'% '+(37+6*Math.cos(t*.2))+'%,#254452 0%,#0B1927 40%,#040B12 75%)'}}/>
- <svg width={W} height={H} style={{position:'absolute',inset:0,opacity:.28}}>{Array.from({length:18},(_,j)=><path key={j} d={'M'+(j*100-340+move)+' 1920 L'+(540+(j-8)*20)+' 850'} stroke="#537686" strokeWidth="2"/>)}{Array.from({length:38},(_,j)=><circle key={j} cx={(j*173+Math.sin(t*.4+j)*32)%W} cy={(j*97-t*7+38400)%H} r={j%3+1} fill={accent}/>)}</svg>
+ <AbsoluteFill style={{background:'radial-gradient(ellipse at '+(48+10*Math.sin(t*.12))+'% '+(37+6*Math.cos(t*.2))+'%,'+world[0]+' 0%,'+world[1]+' 42%,'+world[2]+' 80%)'}}/>
+ <svg width={W} height={H} style={{position:'absolute',inset:0,opacity:.28}}>{Array.from({length:18},(_,j)=><path key={j} d={'M'+(j*100-340+move)+' 1920 L'+(540+(j-8)*20)+' 850'} stroke={accent} strokeWidth="2"/>)}{Array.from({length:38},(_,j)=><circle key={j} cx={(j*173+Math.sin(t*.4+j)*32)%W} cy={(j*97-t*7+38400)%H} r={j%3+1} fill={accent}/>)}</svg>
  <div style={{position:'absolute',left:85,right:85,top:88,height:5,background:'#314756'}}><div style={{width:(f/episode.totalFrames*100)+'%',height:5,background:accent}}/></div>
  <div style={{position:'absolute',left:88,right:88,top:135,fontSize:24,letterSpacing:2.5,fontWeight:700,color:accent}}>KAIRO KNOX / {String(i+1).padStart(2,'0')} — {String(episode.beats.length).padStart(2,'0')}</div>
  <div style={{position:'absolute',left:88,right:88,top:220,fontSize:titleSize,fontWeight:900,lineHeight:1.04,letterSpacing:-2.2,opacity:p*q,transform:'translateY('+((1-p)*38)+'px)'}}>{shot.title}</div>
- <div style={{position:'absolute',left:88,right:88,top:455,fontSize:31,color:'#B4C8D4',lineHeight:1.3,opacity:p*q}}>{shot.sub}</div>
+ <div style={{position:'absolute',left:88,right:88,top:470,fontSize:34,color:'#B4C8D4',lineHeight:1.3,opacity:p*q}}>{shot.sub}</div>
  <CinematicCamera globalFrame={f} fps={FPS} depth={.4}>
- <svg width="840" height="730" viewBox="0 0 840 730" style={{position:'absolute',left:120+move,top:690+shift,opacity:p*q,transform:'scale('+(1+.022*Math.sin(t*.36)+phase*.008)+')'}}><Diagram shot={shot} accent={accent} t={local} phase={phase}/></svg>
+ <svg width="840" height="730" viewBox="0 0 840 730" style={{position:'absolute',left:120+move,top:675+shift,opacity:p*q,transform:'translateY('+(18*Math.sin(progress*Math.PI))+'px) scale('+zoom+')'}}><Diagram shot={shot} accent={accent} t={local} phase={phase}/></svg>
  </CinematicCamera>
- <div style={{position:'absolute',left:89,right:89,top:1480,borderTop:'2px solid '+accent+'66',paddingTop:26,fontSize:31,fontWeight:700,color:accent,opacity:p*q}}>{shot.labels[phase%shot.labels.length]}</div>
+ <div style={{position:'absolute',left:89,right:89,top:1515,borderTop:'2px solid '+accent+'66',paddingTop:26,fontSize:31,fontWeight:700,color:accent,opacity:p*q}}>{shot.labels[phase%shot.labels.length]}</div>
  <div style={{position:'absolute',left:89,right:89,top:1610,fontSize:21,letterSpacing:1.2,color:'#AEC2CF'}}>ORIGINAL ILLUSTRATIVE ANIMATION / {narrationFile?'VOICE REVIEW':'PRE-SYNTHESIS VISUAL REVIEW'}</div>
  {narrationFile&&<Audio src={staticFile(narrationFile)}/>}
  </AbsoluteFill>;
