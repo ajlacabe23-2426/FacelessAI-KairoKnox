@@ -134,8 +134,29 @@ const Diagram:React.FC<{shot:Shot;accent:string;t:number;phase:number}>=({shot,a
  }
  return <g>{a.map((l,i)=>{const x=i%2===0?100:430,y=75+Math.floor(i/2)*255;return <g key={i}>{i>0&&<Flow x1={(i-1)%2===0?220:550} y1={150+Math.floor((i-1)/2)*255} x2={x+120} y2={y+75} accent={accent} t={t} delay={i*.2}/>}<Panel x={x} y={y} w={240} h={150} accent={accent} label={l} active={i===active}/></g>})}<Text x={420} y={645} size={25} fill={accent}>VERIFY EACH STEP</Text></g>;
 };
-const Documentary:React.FC<{episode:Episode;narrationFile?:string}>=({episode,narrationFile=''})=>{
+type TimedCaption={startFrame:number;endFrame:number;text:string};
+type DocumentaryProps={episode:Episode;narrationFile?:string;captions?:TimedCaption[]};
+function validateTimedProps(props:DocumentaryProps){
+ const expected=episodes.find(e=>e.id===props.episode.id);
+ if(!expected||expected.beats.length!==props.episode.beats.length)throw Error('Episode coverage mismatch');
+ let cursor=0;
+ for(const [i,b] of props.episode.beats.entries()){
+  if(!Number.isInteger(b.frames)||b.frames<30||b.start!==cursor||b.text!==expected.beats[i].text)throw Error('Invalid measured beat '+i);
+  cursor+=b.frames;
+ }
+ if(cursor!==props.episode.totalFrames)throw Error('Invalid measured total');
+ let last=0;
+ for(const cap of props.captions??[]){
+  if(!Number.isInteger(cap.startFrame)||!Number.isInteger(cap.endFrame)||cap.startFrame<last||cap.endFrame<=cap.startFrame||cap.endFrame>cursor||!cap.text.trim())throw Error('Invalid measured caption');
+  last=cap.endFrame;
+ }
+ if(props.narrationFile&&!props.captions?.length)throw Error('Measured captions required for narrated review');
+ if(props.narrationFile&&(!/^voice-private\/[A-Za-z0-9_-]+\.wav$/.test(props.narrationFile)))throw Error('Narration must use a local private audio asset');
+ return cursor;
+}
+const Documentary:React.FC<DocumentaryProps>=({episode,narrationFile='',captions=[]})=>{
  const f=useCurrentFrame(), t=f/FPS, accent=palette[episode.id]??'#7DE6DC';
+ const activeCaption=captions.find(x=>f>=x.startFrame&&f<x.endFrame);
  const i=Math.max(0,episode.beats.findIndex(b=>f>=b.start&&f<b.start+b.frames));
  const b=episode.beats[i],shot=map[episode.id][i], local=(f-b.start)/FPS, dur=b.frames/FPS;
  const phase=Math.min(2,Math.floor(local/Math.max(1,dur/3)));
@@ -157,11 +178,12 @@ const Documentary:React.FC<{episode:Episode;narrationFile?:string}>=({episode,na
  <CinematicCamera globalFrame={f} fps={FPS} depth={.4}>
  <svg width="840" height="730" viewBox="0 0 840 730" style={{position:'absolute',left:120+move,top:675+shift,opacity:p*q,transform:'translateY('+(18*Math.sin(progress*Math.PI))+'px) scale('+zoom+')'}}><Diagram shot={shot} accent={accent} t={local} phase={phase}/></svg>
  </CinematicCamera>
- <div style={{position:'absolute',left:89,right:89,top:1515,borderTop:'2px solid '+accent+'66',paddingTop:26,fontSize:31,fontWeight:700,color:accent,opacity:p*q}}>{shot.labels[phase%shot.labels.length]}</div>
- <div style={{position:'absolute',left:89,right:89,top:1610,fontSize:21,letterSpacing:1.2,color:'#AEC2CF'}}>ORIGINAL ILLUSTRATIVE ANIMATION / {narrationFile?'VOICE REVIEW':'PRE-SYNTHESIS VISUAL REVIEW'}</div>
+ {!narrationFile&&<div style={{position:'absolute',left:89,right:89,top:1515,borderTop:'2px solid '+accent+'66',paddingTop:26,fontSize:31,fontWeight:700,color:accent,opacity:p*q}}>{shot.labels[phase%shot.labels.length]}</div>}
+ {activeCaption&&<div style={{position:'absolute',left:90,right:90,top:1495,padding:'20px 24px',fontSize:43,lineHeight:1.24,textAlign:'center',fontWeight:800,color:'#F6FAFE',background:'#071018EE',borderRadius:16,boxShadow:'0 5px 18px #0008'}}>{activeCaption.text}</div>}
+ <div style={{position:'absolute',left:89,right:89,top:narrationFile?1690:1610,fontSize:21,letterSpacing:1.2,color:'#AEC2CF'}}>ORIGINAL ILLUSTRATIVE ANIMATION / {narrationFile?'NARRATED REVIEW':'PRE-SYNTHESIS VISUAL REVIEW'}</div>
  {narrationFile&&<Audio src={staticFile(narrationFile)}/>}
  </AbsoluteFill>;
 };
 for(const e of episodes){if(map[e.id]?.length!==e.beats.length)throw Error('Shot coverage mismatch '+e.id);let cursor=0;for(const b of e.beats){if(b.start!==cursor||b.frames<=0)throw Error('Timing mismatch '+e.id);cursor+=b.frames;}if(cursor!==e.totalFrames)throw Error('Duration mismatch '+e.id);}
-const Root:React.FC=()=> <>{episodes.map(episode=><Composition key={episode.id} id={episode.id+'Editorial60'} component={Documentary} width={W} height={H} fps={FPS} durationInFrames={episode.totalFrames} defaultProps={{episode,narrationFile:''}}/>)}</>;
+const Root:React.FC=()=> <>{episodes.map(episode=><Composition key={episode.id} id={episode.id+'Editorial60'} component={Documentary} width={W} height={H} fps={FPS} durationInFrames={episode.totalFrames} defaultProps={{episode,narrationFile:'',captions:[]}} calculateMetadata={({props})=>({durationInFrames:validateTimedProps(props)})}/>)}</>;
 registerRoot(Root);
