@@ -1,0 +1,98 @@
+name: Prompt engineering deep dive - private review
+on:
+  push:
+    branches:
+      - production/dec05-finishing-sprint
+    paths:
+      - '.github/workflows/prompt-deep-dive-review.yml'
+      - 'video-engine/src/prompt-deep-dive-entry.tsx'
+      - 'video-engine/src/episodes/promptEvidence.ts'
+      - 'video-engine/scripts/test-prompt-evidence.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: prompt-deep-dive-private-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: video-engine
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install and verify FFprobe
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+          ffprobe -version
+      - run: npm install --no-audit --no-fund
+      - run: npm run motion:check && npm run fluid:check && npm run typecheck
+      - run: node --experimental-strip-types scripts/test-prompt-evidence.mjs
+      - run: npx remotion compositions src/prompt-deep-dive-entry.tsx
+      - name: Render representative evidence scenes
+        run: |
+          mkdir -p out/prompt-proof
+          for start in 780 3120 5460 7020 10920; do
+            first=$((start+90))
+            last=$((first+119))
+            npx remotion render src/prompt-deep-dive-entry.tsx PromptEngineeringDeepDive60 "out/prompt-proof/beat-${start}.mp4" --codec=h264 --scale=0.5 --frames="${first}-${last}" --concurrency=2
+            npx remotion still src/prompt-deep-dive-entry.tsx PromptEngineeringDeepDive60 "out/prompt-proof/beat-${start}.png" --frame=$((first+60)) --scale=0.5
+          done
+      - name: Check samples
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          p=Path('out/prompt-proof')
+          clips=list(p.glob('beat-*.mp4'))
+          assert len(clips)==5
+          assert len(list(p.glob('beat-*.png')))==5
+          for clip in clips:
+              d=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(clip)],text=True))
+              s=next(x for x in d['streams'] if x['codec_type']=='video')
+              assert (s['width'],s['height'],s['r_frame_rate'],int(s['nb_frames']))==(540,960,'60/1',120),s
+              assert s['codec_name']=='h264'
+              assert not any(x['codec_type']=='audio' for x in d['streams'])
+              print(clip.name,'PASS')
+          PY
+          printf '%s\n' 'Private motion proof; synthetic evidence and authored answers, not model performance. No narration or posting approval.' > out/prompt-proof/REVIEW_NOTES.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prompt-deep-dive-evidence-motion-proof
+          path: video-engine/out/prompt-proof/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Render full visual review
+        run: npx remotion render src/prompt-deep-dive-entry.tsx PromptEngineeringDeepDive60 out/PromptEngineeringDeepDive60_PRIVATE_VISUAL.mp4 --codec=h264 --concurrency=2 --crf=22
+      - name: Validate full visual
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          p=Path('out/PromptEngineeringDeepDive60_PRIVATE_VISUAL.mp4')
+          d=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)],text=True))
+          s=next(x for x in d['streams'] if x['codec_type']=='video')
+          assert (s['width'],s['height'],s['r_frame_rate'],int(s['nb_frames']))==(1080,1920,'60/1',11700),s
+          assert s['codec_name']=='h264'
+          assert abs(float(d['format']['duration'])-195)<0.05
+          assert not any(x['codec_type']=='audio' for x in d['streams'])
+          print('FULL VISUAL ONLY PASS',p.stat().st_size)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prompt-deep-dive-full-private-visual
+          path: |
+            video-engine/out/PromptEngineeringDeepDive60_PRIVATE_VISUAL.mp4
+            video-engine/out/prompt-proof/REVIEW_NOTES.txt
+          if-no-files-found: error
+          retention-days: 14

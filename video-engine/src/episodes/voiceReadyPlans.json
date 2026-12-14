@@ -1,0 +1,421 @@
+{
+  "fps": 60,
+  "planningWpm": 145,
+  "notice": "Narration candidates with estimated 145 WPM planning intervals. No phoneme alignment or voice synthesis. Final timings conform to approved recorded voice. All demonstrations synthetic.",
+  "episodes": [
+    {
+      "id": "DigitalTrust",
+      "title": "The Race to Rebuild Digital Trust",
+      "beats": [
+        {
+          "label": "The clock begins",
+          "text": "A medical record can remain sensitive for decades. Now imagine that somebody obtains an encrypted copy today. They cannot read it, but they do not have to delete it either. What if a future breakthrough makes that protection weaker? That possibility is one reason the government wants organizations to upgrade cryptography now.",
+          "visual": "archive",
+          "words": 52,
+          "frames": 1328,
+          "start": 0
+        },
+        {
+          "label": "The December 2 warning",
+          "text": "On December second, the NSA, CISA and the Office of the National Cyber Director said that leading American AI companies had disclosed mathematical discoveries affecting some cryptography in use. The important qualification: officials did not assess those discoveries as an immediate, widespread threat. Separately, the NSA urged national security system operators to accelerate their transition to post-quantum cryptography. That is a warning to prepare, not evidence that every bank account is suddenly exposed.",
+          "visual": "warning",
+          "words": 73,
+          "frames": 1849,
+          "start": 1328
+        },
+        {
+          "label": "Three different jobs",
+          "text": "Cryptography is not a single lock. Encryption keeps information confidential. Digital signatures help verify who authorized a message or software update. A cryptographic hash creates a fixed-length fingerprint of data. They are different jobs. When you visit a secure website, several cryptographic mechanisms work together to establish trust and protect the connection. Weakening one does not mean every other mechanism has failed.",
+          "visual": "functions",
+          "words": 62,
+          "frames": 1576,
+          "start": 3177
+        },
+        {
+          "label": "RSA and elliptic curves",
+          "text": "RSA and elliptic-curve cryptography rely on mathematical problems that are difficult for conventional computers to solve at the sizes used in real systems. A sufficiently capable fault-tolerant quantum computer could change the difficulty of those problems through Shor's algorithm. That is not a statement that such a machine is already available, or a prediction of the date it will arrive. Today's migration decisions must account for uncertainty.",
+          "visual": "quantum",
+          "words": 67,
+          "frames": 1700,
+          "start": 4753
+        },
+        {
+          "label": "SHA is not RSA",
+          "text": "SHA-256 is a hash function, not a public-key encryption algorithm. Quantum search can theoretically reduce the work for certain brute-force searches, but that is different from Shor's effect on RSA or elliptic curves. We should not describe a mathematical advance, an AI benchmark, or a quantum experiment as proof that SHA-256 is broken. The public announcement does not establish a general RSA or SHA-256 break by AI.",
+          "visual": "hash",
+          "words": 67,
+          "frames": 1700,
+          "start": 6453
+        },
+        {
+          "label": "Why start before the deadline?",
+          "text": "Think about how long hospitals retain records, how long industrial equipment stays deployed, and how many software updates depend on signatures. A device purchased today might be operating years from now. If the cryptography is embedded in hardware or firmware that is difficult to update, replacing it can be costly. And encrypted records collected today may remain valuable later. The upgrade is not simply downloading a patch.",
+          "visual": "lifetime",
+          "words": 67,
+          "frames": 1700,
+          "start": 8153
+        },
+        {
+          "label": "The replacement",
+          "text": "In 2024, NIST finalized three post-quantum standards. ML-KEM is designed for establishing shared secrets. ML-DSA and SLH-DSA provide digital signature schemes. On December third, NIST reaffirmed confidence in these standards after reviewing the recent research. They are designed to resist known classical and quantum attacks, not guaranteed invulnerable forever. These standards can run on conventional computers. The transition is about better mathematics and engineering, not buying a quantum computer for every server.",
+          "visual": "standards",
+          "words": 72,
+          "frames": 1824,
+          "start": 9853
+        },
+        {
+          "label": "The real infrastructure problem",
+          "text": "An organization must find where cryptography is used, understand the sensitivity and lifetime of the data, check vendor support, and test replacements for compatibility. It also needs systems that can change algorithms without rebuilding everything. Banks, cloud providers, hospitals and government systems have different constraints. That is why migrating digital trust is an infrastructure project, not a single algorithm swap.",
+          "visual": "migration",
+          "words": 60,
+          "frames": 1526,
+          "start": 11677
+        },
+        {
+          "label": "Payoff",
+          "text": "The race is not just about who builds the next powerful computer. It is about whether the systems people depend on can adapt before their old assumptions stop holding. Digital trust is not permanent. It has to be maintained.",
+          "visual": "archive",
+          "words": 39,
+          "frames": 1005,
+          "start": 13203
+        }
+      ],
+      "totalFrames": 14208
+    },
+    {
+      "id": "PromptEngineering",
+      "title": "Prompt AI Like an Engineer",
+      "beats": [
+        {
+          "label": "The missing contract",
+          "text": "A chatbot can produce a confident answer to an incomplete question. That is not the same as solving your problem. Imagine asking it to investigate a failed login. If you only say \"tell me what happened,\" it may assume facts you never supplied. Engineering starts by defining what success means.",
+          "visual": "compare",
+          "words": 50,
+          "frames": 1278,
+          "start": 0
+        },
+        {
+          "label": "The demonstration",
+          "text": "Here is a fictional incident log. At 09:00 a login failed. At 09:02 another login failed. At 09:04 a login succeeded. We do not know if the three events share a source, or whether the account owner initiated them. A response that calls this a confirmed intrusion has exceeded the evidence. Compare that evidence with a hypothetical answer: the attacker successfully logged in at nine oh four. The time and outcome are present in the source. The word attacker is not. A well-written sentence can contain both a supported observation and an unsupported interpretation.",
+          "visual": "log",
+          "words": 94,
+          "frames": 2370,
+          "start": 1278
+        },
+        {
+          "label": "Rewrite the task",
+          "text": "Give the model a purpose, an authoritative input and a measurable output. Say: using only this log, list observed events with timestamps, state missing evidence, and identify useful follow-up questions. Do not classify an intrusion without supporting records. Now the model has a boundary.",
+          "visual": "contract",
+          "words": 44,
+          "frames": 1129,
+          "start": 3648
+        },
+        {
+          "label": "An output you can test",
+          "text": "A factual response should point back to one of those three events. It should not claim an identity, location or motive that the log does not establish. Ask for a structured response with observations, uncertainties and next checks. Structure helps software inspect an answer; it does not itself make the answer true. In a simple local check, the claim of a successful login at nine oh three fails because no matching event exists. A claim about nine oh four succeeds only when its time and outcome agree with the log. Even then, attribution remains unknown.",
+          "visual": "trace",
+          "words": 95,
+          "frames": 2395,
+          "start": 4777
+        },
+        {
+          "label": "Test it rather than believe it",
+          "text": "Build an independent checklist: does every factual claim match a log entry? Are unsupported statements removed? Are missing fields identified? Keep the same log and compare both prompt versions using the same tests. Use the same synthetic evidence and criteria for both authored examples. If an actual model is tested later, retain its exact outputs and note the conditions; do not mistake this teaching demonstration for a benchmark.",
+          "visual": "validator",
+          "words": 68,
+          "frames": 1725,
+          "start": 7172
+        },
+        {
+          "label": "The limit",
+          "text": "Better prompts do not grant additional permissions, make a model omniscient, or turn an untrustworthy source into a trustworthy one. In a real application, enforce permissions in code. What we are building is a feedback loop: specify the work, examine the result, test against evidence, and revise. A useful prompt is not the longest prompt. It is the one whose result you can evaluate.",
+          "visual": "feedback",
+          "words": 64,
+          "frames": 1625,
+          "start": 8897
+        }
+      ],
+      "totalFrames": 10522
+    },
+    {
+      "id": "CollegeDegrees",
+      "title": "AI's Impact on College Degrees",
+      "beats": [
+        {
+          "text": "Two students submit identical code. One can explain why the program works, identify a failing test and fix it. The other cannot. The finished assignment looks the same. What exactly did the assignment measure? AI makes that question harder to ignore.",
+          "visual": "code",
+          "words": 41,
+          "frames": 1054,
+          "start": 0
+        },
+        {
+          "text": "A degree can represent several things: knowledge, persistence, a structured learning experience and a credential an employer recognizes. Automating a task does not automatically replace all of those functions. A calculator did not make understanding mathematics unnecessary; it changed which skills were useful in particular contexts.",
+          "visual": "credential",
+          "words": 46,
+          "frames": 1179,
+          "start": 1054
+        },
+        {
+          "text": "Consider a programming assignment. Generating a function is only one part of the job. Someone must interpret requirements, select sensible tests, reason about edge cases, review dependencies and maintain the code. If the first part gets faster, the bottleneck can move to judgment and verification. Imagine a function intended to return the average of a list. It gives two for the values one and three, and six for four and eight. But an empty list causes division by zero. A correct implementation needs an explicit empty-input policy. The tests expose the difference between an attractive submission and a reliable result.",
+          "visual": "test",
+          "words": 100,
+          "frames": 2519,
+          "start": 2233
+        },
+        {
+          "text": "Colleges can respond by changing how competence is demonstrated: explanation, oral defense, supervised practice, projects with revision history and collaboration. These are possibilities, not evidence that every institution has adopted them. A student who uses assistance while understanding the result is in a different position from someone who copies an answer they cannot evaluate. A stronger assessment could ask the student to explain that policy, fix the failure and demonstrate a new test. The key is not forbidding every tool. It is finding evidence that the student understands what the tool produced.",
+          "visual": "portfolio",
+          "words": 92,
+          "frames": 2321,
+          "start": 4752
+        },
+        {
+          "text": "Employers also have choices. A credential is one signal; a relevant portfolio, work sample or demonstrated knowledge is another. Some professions have formal educational and licensing requirements. A change in software capability does not repeal those requirements. The importance of each signal varies by field and employer.",
+          "visual": "signals",
+          "words": 47,
+          "frames": 1203,
+          "start": 7073
+        },
+        {
+          "text": "The question is not whether college becomes universally worthless. It is which learning experiences build competence that survives changes in the tools. When you choose a program, look at its curriculum, practical opportunities, cost, and how you will demonstrate what you learned. AI changes the relationship between completing an assignment and mastering a skill. Do not confuse the two.",
+          "visual": "balance",
+          "words": 59,
+          "frames": 1501,
+          "start": 8276
+        }
+      ],
+      "totalFrames": 9777
+    },
+    {
+      "id": "Tutoring",
+      "title": "AI and the Future of Tutoring",
+      "beats": [
+        {
+          "text": "A student asks for help with fractions. One tutor immediately supplies the answer. Another asks why the student added the denominators. The second response reveals something the first one missed: the misconception.",
+          "visual": "wrong",
+          "words": 32,
+          "frames": 831,
+          "start": 0
+        },
+        {
+          "text": "Tutoring is not merely answer delivery. It can involve diagnosing errors, finding a useful example, adjusting difficulty and checking if a learner can transfer the idea to a new problem. Some of those steps can be supported by software.",
+          "visual": "diagnose",
+          "words": 39,
+          "frames": 1005,
+          "start": 831
+        },
+        {
+          "text": "The fictional learner writes one-half plus one-third equals two-fifths. Instead of giving the final answer immediately, the system draws two bars divided into sixths. One-half covers three sixths. One-third covers two sixths. The learner can now count five sixths and explain why adding denominators was wrong. The learner must compare pieces of equal-size wholes.",
+          "visual": "fractions",
+          "words": 54,
+          "frames": 1377,
+          "start": 1836
+        },
+        {
+          "text": "A follow-up problem asks for one-quarter plus one-half. The learner explains the common denominator without a hint. That is more informative than just repeating the original answer. The visual feedback loop is diagnose, explain, practice, and reassess. Divide the next two equal-size bars into fourths. One-quarter is one piece; one-half is two pieces. Together they make three-fourths. The important part of the new example is explaining why the pieces must be the same size.",
+          "visual": "transfer",
+          "words": 74,
+          "frames": 1874,
+          "start": 3213
+        },
+        {
+          "text": "But a tool may misread work or generate an incorrect explanation. It cannot automatically know a student's circumstances, and there are questions of accessibility, privacy, and supervision. A human teacher can notice when a learner is confused, overwhelmed or needs a different kind of support. If the student gives the correct answer but cannot explain it, the next step is to ask for a drawing or another example. This is a check of understanding, not proof that one particular tutoring product improves learning.",
+          "visual": "limits",
+          "words": 83,
+          "frames": 2097,
+          "start": 5087
+        },
+        {
+          "text": "The meaningful comparison is not AI versus teachers in the abstract. It is which parts of the learning process a tool can improve, under what conditions, and whether the student can demonstrate understanding afterward.",
+          "visual": "feedback",
+          "words": 34,
+          "frames": 881,
+          "start": 7184
+        }
+      ],
+      "totalFrames": 8065
+    },
+    {
+      "id": "RemoteJobs",
+      "title": "The Future of Remote Jobs",
+      "beats": [
+        {
+          "text": "Working remotely describes where a job happens, not what the job consists of. Two people may both work from laptops, yet do very different tasks. That matters when people claim AI will eliminate remote work.",
+          "visual": "location",
+          "words": 35,
+          "frames": 905,
+          "start": 0
+        },
+        {
+          "text": "Break a customer support role into tasks: reading requests, retrieving policies, drafting replies, resolving unusual cases, and authorizing exceptions. Some are repeatable; others depend on context, permission or human judgment. A job is a bundle of tasks, not a single button.",
+          "visual": "tasks",
+          "words": 41,
+          "frames": 1054,
+          "start": 905
+        },
+        {
+          "text": "Follow an illustrative request through a workflow. Software retrieves a return policy and proposes a reply. If the request falls outside that policy, it is sent to an authorized person. A faster drafting step does not necessarily eliminate the review or the responsibility for the outcome. Suppose a fictional customer asks to return an item after the ordinary deadline. The draft can reference the policy, but the exception goes to a human reviewer. The system records the decision instead of quietly pretending that it has authority.",
+          "visual": "exception",
+          "words": 86,
+          "frames": 2172,
+          "start": 1959
+        },
+        {
+          "text": "Organizations decide whether to use the time saved to reduce staffing, handle more requests, improve service, or redesign responsibilities. Those are business choices constrained by demand, quality, cost and risk. A technical demonstration does not establish what an employer will choose. One organization might expand its service hours; another might handle the same volume with fewer repetitive steps. Neither outcome follows inevitably from a demonstration. To assess a real labor-market claim, look for employment and hiring data, not a single automated workflow.",
+          "visual": "outcomes",
+          "words": 82,
+          "frames": 2072,
+          "start": 4131
+        },
+        {
+          "text": "There is a second distinction: remote work is a workplace arrangement. Hiring geography, collaboration, security requirements and management policies can affect it even when the underlying job is unchanged. An automation forecast and a remote-work policy are different claims.",
+          "visual": "location",
+          "words": 39,
+          "frames": 1005,
+          "start": 6203
+        },
+        {
+          "text": "To understand a career, analyze its actual tasks, the inputs they require, where errors matter, and who owns the result. Learn to use tools while also developing the domain judgment needed to evaluate them. Do not assume a remote job is safe or doomed merely because it uses a computer.",
+          "visual": "accountability",
+          "words": 50,
+          "frames": 1278,
+          "start": 7208
+        }
+      ],
+      "totalFrames": 8486
+    },
+    {
+      "id": "Qualifications",
+      "title": "AI and Professional Qualifications",
+      "beats": [
+        {
+          "text": "Suppose software produces a flawless-looking financial report. Who checked whether the underlying records were complete? Who is authorized to sign it? And who is accountable if it is wrong? Producing an output and taking professional responsibility are different things.",
+          "visual": "ledger",
+          "words": 39,
+          "frames": 1005,
+          "start": 0
+        },
+        {
+          "text": "A professional qualification can establish a minimum training or assessment requirement. Some titles or activities are regulated, while others are voluntary credentials. The exact rules depend on profession and jurisdiction. An AI tool is not itself a license to perform a regulated activity.",
+          "visual": "credentials",
+          "words": 43,
+          "frames": 1104,
+          "start": 1005
+        },
+        {
+          "text": "In a fictional accounting workflow, software classifies entries and summarizes a ledger. A reviewer reconciles the balances with independent records, evaluates exceptions and checks applicable requirements. The demonstration is educational, not a recommendation to certify a real financial statement. Imagine a toy ledger showing three hundred in receipts, two hundred in independently confirmed deposits and one hundred marked as unreconciled. A polished report cannot decide that the missing hundred is a legitimate difference. The reviewer needs further evidence.",
+          "visual": "reconcile",
+          "words": 78,
+          "frames": 1973,
+          "start": 2109
+        },
+        {
+          "text": "The more repetitive work can be assisted, but professional judgment still includes recognizing missing evidence, conflicts of interest, unusual circumstances and limits of one's competence. Faster production may create more review work if output volume rises faster than verification capacity. The review should distinguish a confirmed entry from an unresolved one. In a real regulated setting, the permitted role and signoff requirements must come from the relevant professional authority.",
+          "visual": "exceptions",
+          "words": 69,
+          "frames": 1750,
+          "start": 4082
+        },
+        {
+          "text": "Continuing education can help professionals learn when a tool is appropriate and when human review is necessary. Credentials are not interchangeable; a certification, academic degree and government license may establish different things. Verify each claim with the relevant authority before relying on it.",
+          "visual": "review",
+          "words": 43,
+          "frames": 1104,
+          "start": 5832
+        },
+        {
+          "text": "Instead of asking whether a qualification becomes useless, ask what it proves, what legal authority it conveys, and what competence you must still demonstrate. AI can assist a professional workflow. It does not automatically transfer accountability to the machine.",
+          "visual": "accountability",
+          "words": 39,
+          "frames": 1005,
+          "start": 6936
+        }
+      ],
+      "totalFrames": 7941
+    },
+    {
+      "id": "TrumpAccounts",
+      "title": "Trump Accounts — the $1,000 pilot",
+      "beats": [
+        {
+          "text": "Parents: if your child was born from January first, 2025, through December thirty-first, 2028, check this federal benefit.",
+          "visual": "calendar",
+          "words": 18,
+          "frames": 483,
+          "start": 0
+        },
+        {
+          "text": "Eligible U.S. citizen children with a valid Social Security number may receive a one-time thousand-dollar contribution to their Trump Account.",
+          "visual": "account",
+          "words": 20,
+          "frames": 533,
+          "start": 483
+        },
+        {
+          "text": "Some accounts are automatically established, but the pilot contribution requires an election. Check IRS guidance for Form 4547, including online options.",
+          "visual": "form",
+          "words": 21,
+          "frames": 558,
+          "start": 1016
+        },
+        {
+          "text": "This is money for the child's account, not an immediate cash payment to parents. Whatever your politics, understand the eligibility rules and the benefit.",
+          "visual": "account",
+          "words": 24,
+          "frames": 632,
+          "start": 1574
+        }
+      ],
+      "totalFrames": 2206
+    },
+    {
+      "id": "MegawattBottleneck",
+      "title": "The Megawatt Bottleneck",
+      "beats": [
+        {
+          "text": "The AI economy has a physical bottleneck. More chips need more places to run. And those facilities need electricity.",
+          "visual": "chip",
+          "words": 19,
+          "frames": 508,
+          "start": 0
+        },
+        {
+          "text": "A data center needs electrical service, cooling, backup power and equipment connecting it to the grid.",
+          "visual": "rack",
+          "words": 16,
+          "frames": 434,
+          "start": 508
+        },
+        {
+          "text": "When many large facilities request power in one area, available grid capacity and construction schedules can become constraints.",
+          "visual": "grid",
+          "words": 18,
+          "frames": 483,
+          "start": 942
+        },
+        {
+          "text": "Substations, transformers and switchgear help deliver electricity. Adding capacity requires engineering, equipment, permits and time.",
+          "visual": "substation",
+          "words": 15,
+          "frames": 409,
+          "start": 1425
+        },
+        {
+          "text": "The International Energy Agency reports data center electricity demand grew seventeen percent in 2025. That is observed growth, not a forecast.",
+          "visual": "energy",
+          "words": 21,
+          "frames": 558,
+          "start": 1834
+        },
+        {
+          "text": "Software can scale quickly, but the physical infrastructure supporting it may not. Ask what it takes to power the computers behind the model.",
+          "visual": "grid",
+          "words": 23,
+          "frames": 608,
+          "start": 2392
+        }
+      ],
+      "totalFrames": 3000
+    }
+  ]
+}

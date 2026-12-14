@@ -1,0 +1,128 @@
+name: Eight editorial films - pre-synthesis visual review
+on:
+  push:
+    branches: [production/dec05-finishing-sprint]
+    paths:
+      - '.github/workflows/editorial-finishing-review.yml'
+      - 'video-engine/src/editorial-finishing-entry.tsx'
+      - 'video-engine/src/episodes/voiceReadyPlans.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: editorial-finishing-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        film: [DigitalTrust, PromptEngineering, CollegeDegrees, Tutoring, RemoteJobs, Qualifications, TrumpAccounts, MegawattBottleneck]
+    defaults:
+      run:
+        working-directory: video-engine
+    env:
+      EPISODE: ${{ matrix.film }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify media tools
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+          ffprobe -version
+          ffmpeg -version
+      - run: npm install --no-audit --no-fund
+      - run: npm run motion:check && npm run typecheck
+      - run: node --experimental-strip-types scripts/test-prompt-evidence.mjs
+      - name: Compile narration-only and frame cue package
+        run: |
+          mkdir -p "out/editorial/$EPISODE"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          src=json.loads(Path('src/episodes/voiceReadyPlans.json').read_text())
+          p=next(e for e in src['episodes'] if e['id']==os.environ['EPISODE'])
+          out=Path('out/editorial')/p['id']
+          assert len(p['beats'])>0
+          cursor=0
+          for beat in p['beats']:
+              assert beat['start']==cursor and beat['frames']>0
+              assert beat['words']==len(beat['text'].split())
+              assert beat['text'].strip()
+              cursor+=beat['frames']
+          assert cursor==p['totalFrames']
+          (out/'NARRATION.txt').write_text('\n\n'.join(b['text'] for b in p['beats'])+'\n')
+          (out/'VOICE_CUES_PROVISIONAL.json').write_text(json.dumps(p,indent=2))
+          (out/'REVIEW_NOTES.txt').write_text('PRE-SYNTHESIS VISUAL REVIEW ONLY. No narration synthesized. Frame cues estimated; real voice durations and captions must be aligned after recording. Human visual and source/rights review required.\n')
+          print(p['id'],cursor,'frames')
+          PY
+      - name: Verify composition metadata and render each chapter still
+        run: |
+          npx remotion compositions src/editorial-finishing-entry.tsx
+          d="out/editorial/$EPISODE"
+          node -e 'const p=require("./src/episodes/voiceReadyPlans.json").episodes.find(e=>e.id===process.env.EPISODE); for(const b of p.beats)console.log(b.start+Math.floor(b.frames/3),b.start+Math.floor(b.frames*2/3))' | while read -r f1 f2; do
+            npx remotion still src/editorial-finishing-entry.tsx "${EPISODE}Editorial60" "$d/scene-$f1.png" --frame="$f1" --scale=0.5
+            npx remotion still src/editorial-finishing-entry.tsx "${EPISODE}Editorial60" "$d/scene-$f2.png" --frame="$f2" --scale=0.5
+          done
+      - name: Save visual-review contact frames and synthesis text
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-${{ matrix.film }}-pre-synthesis-review
+          path: video-engine/out/editorial/${{ matrix.film }}/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Render native 60fps visual in bounded chunks
+        run: |
+          d="out/editorial/$EPISODE"
+          total=$(node -p 'require("./src/episodes/voiceReadyPlans.json").episodes.find(e=>e.id===process.env.EPISODE).totalFrames')
+          : > "$d/concat.txt"
+          for ((start=0;start<total;start+=1800)); do
+            last=$((start+1799))
+            if ((last>=total)); then last=$((total-1)); fi
+            name="chunk-$(printf '%06d' "$start").mp4"
+            npx remotion render src/editorial-finishing-entry.tsx "${EPISODE}Editorial60" "$d/$name" --codec=h264 --frames="$start-$last" --concurrency=2 --crf=22
+            printf "file '%s'\n" "$name" >> "$d/concat.txt"
+          done
+          ffmpeg -v error -y -f concat -safe 0 -i "$d/concat.txt" -c copy -movflags +faststart "$d/${EPISODE}_VISUAL_ONLY.mp4"
+      - name: Validate entire silent master, decode, and save checksum
+        run: |
+          python3 - <<'PY'
+          import json,subprocess,os,hashlib
+          from pathlib import Path
+          ep=os.environ['EPISODE']
+          root=Path('out/editorial')/ep
+          p=root/(ep+'_VISUAL_ONLY.mp4')
+          plan=json.loads((root/'VOICE_CUES_PROVISIONAL.json').read_text())
+          data=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)],text=True))
+          s=next(x for x in data['streams'] if x['codec_type']=='video')
+          assert (s['width'],s['height'],s['r_frame_rate'],int(s['nb_frames']))==(1080,1920,'60/1',plan['totalFrames']),s
+          assert s['codec_name']=='h264' and not any(x['codec_type']=='audio' for x in data['streams'])
+          assert abs(float(data['format']['duration'])-plan['totalFrames']/60)<0.1
+          subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(p),'-map','0:v:0','-f','null','-'],check=True)
+          h=hashlib.sha256()
+          with p.open('rb') as f:
+              for chunk in iter(lambda:f.read(1024*1024),b''):h.update(chunk)
+          (root/'SHA256.txt').write_text(h.hexdigest()+'  '+p.name+'\n')
+          print('TECHNICAL VISUAL PASS ONLY',ep,plan['totalFrames'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editorial-${{ matrix.film }}-full-visual
+          path: |
+            video-engine/out/editorial/${{ matrix.film }}/${{ matrix.film }}_VISUAL_ONLY.mp4
+            video-engine/out/editorial/${{ matrix.film }}/NARRATION.txt
+            video-engine/out/editorial/${{ matrix.film }}/VOICE_CUES_PROVISIONAL.json
+            video-engine/out/editorial/${{ matrix.film }}/SHA256.txt
+            video-engine/out/editorial/${{ matrix.film }}/REVIEW_NOTES.txt
+          if-no-files-found: error
+          retention-days: 30
